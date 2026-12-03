@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>CLIPTextEdit</h1>
+  <h1>OdinSam CLIPTextEdit</h1>
   <p>
     <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
     <a href="pyproject.toml"><img alt="Version" src="https://img.shields.io/badge/version-0.1.0-blue.svg"></a>
@@ -26,8 +26,8 @@
 
 ## Features
 
-| Capability | Behavior |
-|------------|----------|
+| Feature | Notes |
+|---------|--------|
 | CLIP | One `CLIP` input on the left, shared by both prompts |
 | Zero-out | First widget row. Default off |
 | Prompts | Two multiline boxes: positive and negative. Weights and `{}` dynamic prompts match CLIP Text Encode |
@@ -35,35 +35,34 @@
 | Zero-out off | Each side is encoded from its own text. An empty negative prompt encodes an empty string |
 | Zero-out on | The negative prompt is cleared and hidden. Its socket stays connected and outputs a zero conditioning with the same shape as the positive one, matching Conditioning Zero Out |
 | Turn zero-out off again | The negative box comes back empty. The previous text is not restored |
+| OdinSamKit | Optional: skinned labels and the same visibility rule |
 
 ## OdinSamKit
 
-**Execution does not depend on KIT.** Without it, `web/clip_text_edit.js` still hides and clears the negative prompt.
+**Business logic does not require KIT.** Without it the node still runs (`web/clip_text_edit.js` hides and clears the negative prompt).
 
 | Item | Requirement |
 |------|-------------|
-| **Minimum KIT** | Not required. The KIT already in this environment works |
+| **Minimum KIT version** | **OdinSamKit ≥ 0.2.0** |
 | Check | Browser console: `window.OdinSamKit.version` |
-| Relation | **Optional** skin and the same visibility rule |
+| Relationship | **Weak / optional enhancement** |
 
-The embedded config has `labels` and `visibility` (show `负向提示词` when `零化` is off). No section headers.
+Embedded config includes `labels` and `visibility` (show the negative prompt when 零化 is off; no section headers, same style as FormatPaths).
 
 ## Install
 
 ```bash
 cd ComfyUI/custom_nodes
 git clone https://github.com/odinGitGmail/ComfyUI-Odinsam-CLIPTextEdit.git CLIPTextEdit
-# optional UI
-git clone <OdinSamKit URL> OdinSamKit
+# optional UI kit
+git clone <OdinSamKit-repo> OdinSamKit
 ```
 
-Or copy `CLIPTextEdit` (and optional `OdinSamKit`) into `custom_nodes` and restart ComfyUI.
+Restart ComfyUI. Node: **CLIP 文本编辑 (OdinSam)** under `OdinSam/CLIPTextEdit`.
 
-Registry / Manager id: **`odinsam-clip-text-edit`**.
+Or install via Comfy Registry / Manager: **`odinsam-clip-text-edit`**.
 
-Menu: **CLIP 文本编辑 (OdinSam)** (category `OdinSam/CLIPTextEdit`).
-
-## Minimal graph
+## Minimal wiring
 
 ```text
 [Load CLIP] → clip
@@ -73,6 +72,21 @@ Fill the positive and negative prompts on the node
 ```
 
 Turn on 零化 when the negative prompt is unused. The negative link can stay on the sampler; it receives a zero conditioning.
+
+Example:
+
+```text
+零化 = off
+positive = a cat
+negative = blurry
+positive conditioning = encode "a cat"
+negative conditioning = encode "blurry"
+
+零化 = on
+negative prompt is cleared and hidden
+positive conditioning = encode "a cat"
+negative conditioning = a zero conditioning with the same shape
+```
 
 ## License
 

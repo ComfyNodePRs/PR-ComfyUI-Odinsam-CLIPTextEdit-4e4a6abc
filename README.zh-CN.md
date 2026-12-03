@@ -1,5 +1,5 @@
 <div align="center">
-  <h1>CLIPTextEdit（CLIP 文本编辑）</h1>
+  <h1>OdinSam CLIPTextEdit（CLIP 文本编辑）</h1>
   <p>
     <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/License-MIT-yellow.svg"></a>
     <a href="pyproject.toml"><img alt="Version" src="https://img.shields.io/badge/version-0.1.0-blue.svg"></a>
@@ -34,18 +34,19 @@
 | 零化关闭 | 两条都按各自文本编码。负向文本为空时编码空字符串 |
 | 零化打开 | 清空并隐藏负向提示词。负向口不断线，内容为与正向同形状的全零条件，等同官方「条件零化」 |
 | 再关闭零化 | 负向文本框重新出现，内容是空的，不会恢复打开前的文字 |
+| OdinSamKit | 可选：中文皮肤，以及同一套显隐 |
 
 ## 与 OdinSamKit
 
-**业务逻辑不依赖 KIT。** 未安装时节点仍可运行，显隐和清空由本包 `web/clip_text_edit.js` 完成。
+**业务逻辑不依赖 KIT。** 未安装时节点仍可运行（显隐和清空由本包 `web/clip_text_edit.js` 完成）。
 
 | 项 | 要求 |
 |----|------|
-| **最低 KIT 版本** | 不强制。当前环境的 OdinSamKit 可直接用 |
+| **最低 KIT 版本** | **OdinSamKit ≥ 0.2.0** |
 | 探测 | 浏览器控制台：`window.OdinSamKit.version` |
-| 关系 | **弱依赖 / 可选增强**（中文皮肤与同一套显隐） |
+| 关系 | **弱依赖 / 可选增强** |
 
-嵌入配置含 `labels` 和 `visibility`（`零化` 为关时显示 `负向提示词`）。没有分区标题。
+嵌入配置含 `labels` 与 `visibility`（`零化` 关闭时显示负向提示词；无分区标题，与 FormatPaths 风格一致）。
 
 ## 安装
 
@@ -58,7 +59,7 @@ git clone <OdinSamKit 地址> OdinSamKit
 
 或把 `CLIPTextEdit`（以及可选的 `OdinSamKit`）放到 `custom_nodes` 后重启 ComfyUI。
 
-也可通过 Registry / Manager 安装：**`odinsam-clip-text-edit`**。
+也可通过 Registry / Manager 安装： **`odinsam-clip-text-edit`**。
 
 节点菜单：**CLIP 文本编辑 (OdinSam)**（分类 `OdinSam/CLIPTextEdit`）。
 
@@ -72,6 +73,21 @@ git clone <OdinSamKit 地址> OdinSamKit
 ```
 
 不需要负向提示词时打开「零化」。负向线可以留在采样器上，得到的是全零条件。
+
+示例：
+
+```text
+零化 = 关
+正向提示词 = a cat
+负向提示词 = blurry
+正向条件 = 编码「a cat」
+负向条件 = 编码「blurry」
+
+零化 = 开
+负向提示词被清空并隐藏
+正向条件 = 编码「a cat」
+负向条件 = 与正向同形状的全零条件
+```
 
 ## 许可证
 
