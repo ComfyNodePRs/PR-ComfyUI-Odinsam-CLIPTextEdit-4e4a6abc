@@ -1,0 +1,19 @@
+[project]
+name = "odinsam-clip-text-edit"
+description = "CLIP text editor with positive and negative conditioning. Zero-out clears and hides the negative prompt."
+version = "0.1.0"
+license = { file = "LICENSE" }
+requires-python = ">=3.9"
+dependencies = []
+classifiers = [
+    "Operating System :: OS Independent",
+]
+
+[project.urls]
+Repository = "https://github.com/odinGitGmail/ComfyUI-Odinsam-CLIPTextEdit"
+"Bug Tracker" = "https://github.com/odinGitGmail/ComfyUI-Odinsam-CLIPTextEdit/issues"
+
+[tool.comfy]
+PublisherId = "odinsam-cn"
+DisplayName = "OdinSam CLIPTextEdit"
+includes = []
